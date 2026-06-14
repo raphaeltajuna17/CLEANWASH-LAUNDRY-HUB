@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Cleanwash Laundry Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-purple: #4a2c68;
+            --secondary-purple: #6a4191;
+            --accent-white: #ffffff;
+            --text-dark: #333333;
+            --light-bg: #f8f9fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light-bg); color: var(--text-dark); }
+
+        nav {
+            background-color: var(--primary-purple);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-placeholder {
+            display: flex; align-items: center; color: var(--accent-white); font-weight: 800;
+            font-size: 1.2rem; text-decoration: none; letter-spacing: 0.5px;
+        }
+
+        .logo-placeholder img { height: 60px; width: auto; margin-right: 15px; object-fit: contain; }
+
+        .pricing-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            background: var(--accent-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .pricing-container h1 {
+            text-align: center; color: var(--primary-purple); font-size: 2.5rem; margin-bottom: 30px; font-weight: 800;
+        }
+
+        .price-list { list-style: none; margin-bottom: 30px; }
+
+        .price-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; border-bottom: 2px dashed #ddd; font-size: 1.3rem; font-weight: 600; color: var(--text-dark);
+        }
+
+        .price-item span:last-child { color: var(--primary-purple); font-weight: 800; font-size: 1.5rem; }
+
+        .disclaimer {
+            background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px;
+            font-size: 0.95rem; text-align: center; font-weight: 600; border-left: 5px solid #ffeeba;
+        }
+
+        .back-btn {
+            display: block; width: max-content; margin: 40px auto 0; padding: 12px 30px;
+            background-color: var(--primary-purple); color: var(--accent-white); text-decoration: none;
+            border-radius: 30px; font-weight: 600; transition: all 0.3s ease; text-align: center;
+        }
+
+        .back-btn:hover { background-color: var(--secondary-purple); transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo-placeholder">
+            <img src="logo.png" alt="Cleanwash Logo">
+            CLEANWASH LAUNDRY HUB
+        </a>
+    </nav>
+
+    <div class="pricing-container">
+        <h1>Our Service Rates</h1>
+        
+        <ul class="price-list">
+            <li class="price-item"><span>Full Service</span> <span>₱190</span></li>
+            <li class="price-item"><span>Self Service</span> <span>₱160</span></li>
+            <li class="price-item"><span>Dry Only</span> <span>₱85</span></li>
+            <li class="price-item"><span>Wash Only</span> <span>₱75</span></li>
+            <li class="price-item"><span>Fold</span> <span>₱30</span></li>
+        </ul>
+
+        <div class="disclaimer">
+            <i class="fas fa-exclamation-circle"></i> Note: Liquid detergent and fabric softener are <strong>not included</strong> in the prices above.
+        </div>
+
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+</body>
+</html>

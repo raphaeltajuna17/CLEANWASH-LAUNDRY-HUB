@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleanwash Laundry Hub</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-purple: #4a2c68;
+            --secondary-purple: #6a4191;
+            --dark-purple: #2d1842;
+            --accent-white: #ffffff;
+            --text-dark: #333333;
+            --light-bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .bubble {
+            position: absolute; background: rgba(255, 255, 255, 0.1); border-radius: 50%; z-index: 0;
+        }
+
+        /* Top Bar for Schedule and Contact */
+        .top-bar {
+            background-color: var(--dark-purple);
+            color: var(--accent-white);
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .top-bar i {
+            margin-right: 8px;
+            color: #d1c4e9;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-purple); padding: 10px 5%; display: flex;
+            justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-placeholder {
+            display: flex; align-items: center; color: var(--accent-white); font-weight: 800;
+            font-size: 1.2rem; text-decoration: none; letter-spacing: 0.5px;
+        }
+
+        .logo-placeholder img { height: 60px; width: auto; margin-right: 15px; object-fit: contain; }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; transition: all 0.3s ease; }
+        .nav-links a { color: var(--accent-white); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: #d1c4e9; }
+
+        /* Mobile Hamburger Icon (Hidden on Desktop) */
+        .mobile-menu-btn {
+            display: none;
+            color: var(--accent-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(74, 44, 104, 0.9) 0%, rgba(106, 65, 145, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--accent-white); padding: 0 20px; overflow: hidden;
+        }
+
+        .main-hero-logo {
+            max-width: 280px; height: auto; margin-bottom: 25px; z-index: 1;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4)); animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); z-index: 1; }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; z-index: 1; }
+
+        .cta-btn {
+            background-color: var(--accent-white); color: var(--primary-purple); padding: 15px 35px;
+            border-radius: 30px; text-decoration: none; font-weight: 800; font-size: 1.1rem;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 1; display: inline-block;
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); background-color: #f0f0f0; }
+
+        /* General Section Styling */
+        .section-container { padding: 80px 5%; background-color: var(--accent-white); }
+        .section-container.alt-bg { background-color: var(--light-bg); }
+        .section-title { text-align: center; color: var(--primary-purple); font-size: 2.5rem; margin-bottom: 50px; font-weight: 800; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card {
+            background: var(--light-bg); padding: 40px 20px; border-radius: 15px; text-align: center;
+            transition: all 0.3s ease; border-bottom: 5px solid var(--primary-purple); box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .service-icon { font-size: 3rem; color: var(--secondary-purple); margin-bottom: 20px; }
+        .service-card h3 { color: var(--primary-purple); margin-bottom: 15px; font-size: 1.3rem; }
+
+        /* About & FAQ */
+        .about-text { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 1.8; color: #555; }
+        
+        .faq-item { max-width: 800px; margin: 0 auto 20px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid var(--secondary-purple); }
+        .faq-item h4 { color: var(--primary-purple); margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* Image Testimonials */
+        .testimonial-img-grid { 
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            gap: 40px; 
+            max-width: 850px; 
+            margin: 0 auto 80px; 
+        }
+        .testimonial-img-card {
+            width: 100%;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .testimonial-img-card:hover {
+            transform: scale(1.02);
+        }
+        .testimonial-img-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Pricing Banner */
+        .pricing-banner {
+            background: linear-gradient(135deg, var(--secondary-purple), var(--primary-purple));
+            color: white; text-align: center; padding: 50px 20px; border-radius: 15px; max-width: 1000px; margin: 0 auto 80px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .pricing-banner h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .pricing-banner p { font-size: 1.1rem; margin-bottom: 25px; }
+
+        /* Contact Section */
+        .contact { background-color: var(--primary-purple); color: var(--accent-white); padding: 60px 5%; position: relative; overflow: hidden; }
+        .contact-container { display: flex; flex-wrap: wrap; justify-content: space-around; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .contact-info, .social-section { flex: 1; min-width: 300px; margin: 20px; }
+        .contact-item { display: flex; align-items: center; margin-bottom: 25px; font-size: 1.1rem; }
+        .contact-item i { font-size: 1.5rem; margin-right: 20px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 50%; }
+        .location-link { color: var(--accent-white); text-decoration: none; transition: opacity 0.3s ease; }
+        .location-link:hover { opacity: 0.8; text-decoration: underline; }
+        .social-section { text-align: center; background: rgba(255,255,255,0.1); padding: 40px 30px; border-radius: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .fb-btn { display: inline-block; background: #1877F2; color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 1.2rem; margin-top: 20px; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .fb-btn:hover { background: #166fe5; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.3); }
+
+        footer { text-align: center; background-color: #361f4c; color: var(--accent-white); padding: 20px; font-size: 0.9rem; }
+
+        /* --- MOBILE RESPONSIVE CSS --- */
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; gap: 10px; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .main-hero-logo { max-width: 200px; }
+            .logo-placeholder { font-size: 1rem; }
+            .logo-placeholder img { height: 45px; }
+            
+            /* Show Mobile Menu Button */
+            .mobile-menu-btn { display: block; }
+            
+            /* Mobile Nav Dropdown Styling */
+            .nav-links {
+                position: absolute;
+                top: 100%; /* Pushes it right below the nav bar */
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-purple);
+                flex-direction: column;
+                text-align: center;
+                padding: 0;
+                max-height: 0; /* Hidden by default */
+                overflow: hidden;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            
+            /* Class added by Javascript to open menu */
+            .nav-links.active {
+                max-height: 300px;
+                padding: 20px 0;
+            }
+
+            .nav-links li { margin: 10px 0; }
+            
+            .section-title { font-size: 2rem; }
+            .contact-container { flex-direction: column; align-items: center; }
+            .testimonial-img-card { padding: 10px; } /* Slimmer borders for mobile reviews */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar Schedule & Contact -->
+    <div class="top-bar">
+        <div class="top-bar-item">
+            <i class="fas fa-clock"></i> Open Daily: 7:00 AM - 8:00 PM
+        </div>
+        <div class="top-bar-item">
+            <i class="fas fa-phone-alt"></i> 09208269156 &nbsp;|&nbsp; 099927350342
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo-placeholder">
+            <img src="logo.png" alt="Cleanwash Logo">
+            CLEANWASH LAUNDRY HUB
+        </a>
+        
+        <!-- Mobile Menu Icon -->
+        <div class="mobile-menu-btn" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="bubble" style="width: 200px; height: 200px; top: -50px; left: -50px;"></div>
+        <div class="bubble" style="width: 300px; height: 300px; bottom: -100px; right: -50px;"></div>
+        
+        <img src="logo.png" alt="Cleanwash Laundry Hub Logo" class="main-hero-logo">
+        
+        <h1>Where Cleanliness Meets Care</h1>
+        <p>Experience premium laundry care today.</p>
+        <a href="#services" class="cta-btn">View Our Services</a>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section-container alt-bg">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <p class="about-text">
+            At <strong>Cleanwash Laundry Hub</strong>, we treat your garments like they are our own. Located in the heart of Bagong Silangan, Quezon City, we utilize high-quality, commercial-grade washing machines to ensure a deep, hygienic clean for all fabrics. Whether you need a quick self-service wash or our premium full-service care, we guarantee cleanliness, convenience, and a hassle-free laundry day.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-container">
+        <h2 class="section-title">Our Service</h2>
+        
+        <div class="pricing-banner">
+            <h2>Affordable & Transparent Pricing</h2>
+            <p>Check out our straightforward rates for Wash, Dry, and Full Service options.</p>
+            <a href="pricing.html" class="cta-btn" style="background: white; color: var(--primary-purple);">View Pricing Table</a>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-bolt service-icon"></i>
+                <h3>Full Service</h3>
+                <p>Wash, Dry, and Fold. Get your clothes back fresh, neat, and ready for your closet.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-crown service-icon"></i>
+                <h3>Premium Care</h3>
+                <p>Specialized treatment for your delicate fabrics and most valued clothing items.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-truck service-icon"></i>
+                <h3>Free Pick Up & Delivery</h3>
+                <p>Exclusive for <strong>Bagong Silangan Only</strong>. We bring convenience straight to your doorstep.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tshirt service-icon"></i>
+                <h3>Dry Cleaning</h3>
+                <p>Professional dry cleaning to remove tough stains while preserving your garments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials & FAQ Section -->
+    <section class="section-container alt-bg">
+        <h2 class="section-title">What Our Customers Say</h2>
+        
+        <div class="testimonial-img-grid">
+            <div class="testimonial-img-card">
+                <img src="review1.png" alt="Customer Review 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'400\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0e0e0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' text-anchor=\'middle\' fill=\'%23666\'>review1.png missing</text></svg>'">
+            </div>
+            <div class="testimonial-img-card">
+                <img src="review2.png" alt="Customer Review 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'400\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0e0e0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' text-anchor=\'middle\' fill=\'%23666\'>review2.png missing</text></svg>'">
+            </div>
+            <div class="testimonial-img-card">
+                <img src="review3.png" alt="Customer Review 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'400\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0e0e0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' text-anchor=\'middle\' fill=\'%23666\'>review3.png missing</text></svg>'">
+            </div>
+        </div>
+
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h4>Do I need to bring my own detergent?</h4>
+            <p>Yes, liquid detergent and fabric softeners are not included in our base prices, but you can purchase them at our shop if you forget yours!</p>
+        </div>
+        <div class="faq-item">
+            <h4>How long does Full Service take?</h4>
+            <p>We prioritize same-day delivery for all picked-up items. During periods of high customer volume, we guarantee your freshly laundered clothes will be delivered to you within 24 hours.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Do you mix my clothes with other customers?</h4>
+            <p>Absolutely not! Every customer gets dedicated machines. We never mix your items with anyone else's laundry.</p>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="contact">
+        <div class="bubble" style="width: 150px; height: 150px; top: 20px; right: 10%;"></div>
+        <div class="bubble" style="width: 80px; height: 80px; bottom: 40px; left: 15%;"></div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 style="margin-bottom: 30px; font-size: 2rem;">Get In Touch</h2>
+                
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <p style="font-weight: 800; color: #d1c4e9;">OPERATING HOURS</p>
+                        <p>Open Daily: 7:00 AM to 8:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <p>09208269156</p>
+                        <p>099927350342</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <a href="https://www.google.com/maps/place/CLEANWASH+LAUNDRY+HUB/@14.7070266,121.1017389,17z/data=!3m1!4b1!4m6!3m5!1s0x3397ba5d3a9cf689:0xc2bb4abc5c6811aa!8m2!3d14.7070266!4d121.1043192!16s%2Fg%2F11y4w19bhz?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="location-link">
+                            <p>Eagle St., Sitio Veterans,</p>
+                            <p>Brgy. Bagong Silangan, Quezon City, NCR</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-section">
+                <h3 style="font-size: 1.8rem; margin-bottom: 10px;">Connect With Us</h3>
+                <p>Follow us on Facebook for updates, promos, and more!</p>
+                <a href="https://www.facebook.com/profile.php?id=61555075740671" target="_blank" class="fb-btn">
+                    <i class="fab fa-facebook-f" style="margin-right: 12px;"></i> Visit Our FB Page
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Cleanwash Laundry Hub. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Functionality -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = navMenu.querySelectorAll('a');
+
+        // Toggle menu on click
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
